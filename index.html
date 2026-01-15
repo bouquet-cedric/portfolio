@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portefolio - Bouquet Cédric</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="scripts/scripts.js"></script>
+  </head>
+  <body>
+    <main>
+      <div id="intro"></div>
+
+      <h3 onclick="reply('a_propos')">Qui suis-je ?</h3>
+      <div id="a_propos" class="deplied"></div>
+
+      <h3 onclick="reply('portfolio')">Mon Portfolio</h3>
+      <div id="portfolio" class="replied"></div>
+
+      <h3 onclick="reply('compétences')">Mes Compétences</h3>
+      <div id="compétences" class="replied"></div>
+    </main>
+
+    <footer id="contact">
+      <div class="contacts">
+        <span id="contact_me">Contactez-moi :</span>
+        <a
+          href="mailto:cedric-bouquet-7@outlook.fr"
+          target="_blank"
+          title="par mail"
+        >
+          <img class="turn" src="resources/outlook.svg" alt="Outlook" width="40" />
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/cédric-b-282b54197/"
+          target="_blank"
+          title="via LinkedIn"
+        >
+          <img class="turn" src="resources/linkedin.svg" alt="LinkedIn" width="40" />
+        </a>
+      </div>
+    </footer>
+
+    <script src="scripts/projets.js" type="module"></script>
+    <script src="scripts/informations.js" type="module"></script>
+    <script src="scripts/skills.js" type="module"></script>
+  </body>
+</html>

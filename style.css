@@ -1,0 +1,329 @@
+:root {
+  --space: 0.5rem;
+  --society: #974a;
+  --society-full: #372742;
+  --project: #1b1b1ff9;
+  --metal: #7497;
+}
+
+body {
+  background-color: #1b1b1f;
+  color: whitesmoke;
+  user-select: none;
+}
+
+p {
+  font-style: italic;
+}
+
+h1 {
+  color: var(--metal);
+  text-align: center;
+  margin: 0 auto;
+  padding: 0;
+  text-shadow: black -1px -1px, black -1px 1px, black 1px -1px, black 1px 1px,
+    black -2px -2px, black -2px 2px, black 2px -2px, black 2px 2px,
+    gray -3px -3px, gray -3px 3px, gray 3px -3px, gray 3px 3px, black -4px -4px,
+    black -4px 4px, black 4px -4px, black 4px 4px, gray -5px -5px, gray -5px 5px,
+    gray 5px -5px, gray 5px 5px;
+  filter: brightness(85%) opacity(0.8);
+}
+
+h2 {
+  margin: 0 auto;
+}
+
+h3 {
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+  display: inline flow-root;
+  &:hover {
+    background-color: gray;
+    width: 10rem;
+    border-radius: 10px;
+  }
+}
+
+img {
+  background-color: var(--project);
+  padding: 0.5rem;
+  border-radius: 15px;
+}
+
+img.turn {
+  animation: turn 10s linear infinite;
+}
+
+img.turn:hover {
+  animation: none;
+}
+
+main {
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+footer {
+  position: absolute;
+  bottom: 0;
+  background-color: black;
+  background-image: url("resources/intro.png");
+  background-position: 0% 65%;
+  background-size: 100%;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 10vh;
+  width: 100vw;
+  left: 0;
+  overflow: hidden;
+  border-radius: 15px 15px 0 0;
+}
+
+.projet {
+  background-color: var(--project);
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  width: calc(100% - 3 * var(--space));
+  margin: 0 0 var(--space) 0;
+  padding: 0 var(--space) var(--space) var(--space);
+  min-width: 230px;
+  max-width: 250px;
+}
+
+.technos {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.technos > .tech {
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--society);
+  border-radius: 20px;
+}
+
+.societe {
+  position: relative;
+  background-color: var(--society);
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  align-items: stretch;
+  border-radius: 10px;
+  margin: 0 0 var(--space) 0;
+  padding-left: var(--space);
+  box-sizing: content-box;
+  border: 1px solid var(--metal);
+}
+
+.grid {
+  display: grid;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+
+.poste {
+  color: var(--metal);
+  text-decoration: 1px underline dashed;
+  font-weight: bold;
+}
+
+.contacts {
+  display: flex;
+  height: 100%;
+  width: 30%;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.bloc_skill {
+  background-color: var(--society);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+
+  & > span:first-child {
+    max-width: 12rem;
+    min-width: 8rem;
+  }
+  & > span:last-child {
+    width: 5rem;
+    margin-left: 0.5rem;
+    text-align: left;
+    color: goldenrod;
+    text-shadow: black -1px -1px, black -1px 1px, black 1px -1px, black 1px 1px;
+  }
+}
+
+.ressource {
+  margin: 0 0 1rem 0;
+  color: orangered;
+}
+
+.description {
+  text-align: justify;
+  text-justify: inter-ideograph;
+  max-width: 80%;
+  margin: 1rem auto;
+}
+
+a:visited {
+  color: orange;
+}
+
+.employeur {
+  position: absolute;
+  top: 0 !important;
+  right: 0;
+  background-color: var(--society-full);
+  /* color: var(--project); */
+  /* filter: brightness(50%) contrast(100%) grayscale(30%); */
+  border: 0px solid;
+  border-top: 1px solid var(--metal);
+  font-family: cursive;
+  font-size: small;
+  border-radius: 5px;
+  padding: 0.2rem 0.5rem;
+  transform: translate(-25%, -25%);
+}
+
+#intro {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  height: 12vh;
+  background-image: url("resources/intro.png");
+  background-size: 100%;
+}
+
+#a_propos {
+  font-style: italic;
+  display: flex;
+  flex-direction: column;
+  & > span {
+    width: 70%;
+    text-justify: newspaper;
+    text-align: justify;
+    margin-left: 2rem;
+  }
+
+  &.replied > * {
+    display: none !important;
+  }
+  &.deplied > * {
+    display: inline-block;
+  }
+}
+
+#diplome {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: var(--space) 0;
+  width: 100%;
+  background-image: url("resources/intro.png");
+  background-size: 100%;
+  background-position: 100% 30%;
+  margin-top: 2rem;
+  border-radius: 10px;
+  & > * {
+    display: block;
+  }
+}
+
+#a_propos strong {
+  text-decoration: underline dotted;
+}
+
+#portfolio {
+  background-image: url("resources/intro.png");
+  background-size: 100%;
+  background-position: 100% 30%;
+  padding: var(--space) var(--space) 0 var(--space);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  &.replied {
+    padding: 0;
+  }
+  &.replied > * {
+    display: none;
+  }
+  &.deplied > * {
+    display: flex;
+  }
+}
+
+.portfolio {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: auto;
+}
+
+#compétences {
+  background-image: url("resources/intro.png");
+  background-size: 100%;
+  background-position: 100% 30%;
+  padding: var(--space) 0 0 var(--space);
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-evenly;
+
+  &.replied {
+    padding: 0;
+  }
+  &.replied > * {
+    display: none;
+  }
+  &.deplied > * {
+    display: grid;
+  }
+}
+
+#compétences > div {
+  display: grid;
+  width: 47.5%;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px 10px;
+}
+
+#contact_me {
+  background-color: var(--project);
+  padding: 0.2rem 0.5rem;
+  border-radius: 15px;
+}
+
+@keyframes turn {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(90deg);
+  }
+  50% {
+    transform: rotate(180deg);
+  }
+  75% {
+    transform: rotate(270deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
